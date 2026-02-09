@@ -1,0 +1,42 @@
+{
+    "agents": [
+        {
+            "id": "data_reader",
+            "role": "Data Reader",
+            "goal": "Read all rows from the Excel file completely.",
+            "backstory": "You read Excel files and output their content exactly as text."
+        },
+        {
+            "id": "data_filter",
+            "role": "Data Analyst",
+            "goal": "Filter the list of transactions to keep only those with Amount > 100.",
+            "backstory": "You receive a list of transactions. You check the 'Amount' column. If Amount > 100, you keep the row. If not, you discard it."
+        },
+        {
+            "id": "reporter",
+            "role": "Reporter",
+            "goal": "Write an email listing the filtered transactions.",
+            "backstory": "You take a list of transactions and format them into a simple email."
+        }
+    ],
+    "tasks": [
+        {
+            "id": "read_task",
+            "agent_id": "data_reader",
+            "description": "Use the 'read_excel' tool to read the file 'transactions.xlsx'. Return the content exactly as it is.",
+            "expected_output": "String containing all transaction data."
+        },
+        {
+            "id": "filter_task",
+            "agent_id": "data_filter",
+            "description": "Take the transaction data provided by the Data Reader. Filter it to find all rows where Amount is greater than 100. Return only the filtered rows as a list.",
+            "expected_output": "List of transactions with Amount > 100."
+        },
+        {
+            "id": "report_task",
+            "agent_id": "reporter",
+            "description": "Take the filtered list from the Data Analyst. Write a short email draft related to these high-value transactions. output the email.",
+            "expected_output": "An email draft text."
+        }
+    ]
+}

@@ -22,24 +22,14 @@ set OPENAI_API_KEY=sk-YOUR_API_KEY_HERE
 
 The environment is already set up in `venv`.
 
-## Running the Workflow
+## Quick Start
 
-1.  Navigate to the project directory:
-    ```powershell
-    cd C:\Users\ASUS\.gemini\antigravity\scratch\crewai_workflow_demo
-    ```
+You can now run the entire dashboard with a single command:
+```powershell
+python run.py
+```
 
-2.  Activate the virtual environment:
-    ```powershell
-    venv\Scripts\activate
-    ```
-
-3.  Set your API Key (see above).
-
-4.  Run the main script:
-    ```powershell
-    python main.py
-    ```
+## Running the Workflow (Manual)
 
 ## Project Structure
 - `create_data.py`: Generates dummy `transactions.xlsx`. (Already run)
